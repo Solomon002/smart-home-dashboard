@@ -9,3 +9,11 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 }
+
+:root {
+  --chart-surface: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  --chart-surface: #0f172a;
+}

@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router'
 import { NORMAL_FAILURE_RATE, useSimulation } from '../api/mockApi'
+import { useAutomationRunner } from '../features/automations/useAutomationRunner'
 import { Toasts } from '../features/notifications/Toasts'
 import { useNotifications } from '../stores/notifications'
 import { useTheme } from '../stores/theme'
@@ -16,6 +17,7 @@ const links = [
 export function AppLayout() {
   const { theme, toggle } = useTheme()
   useDeviceStream()
+  useAutomationRunner()
   const unread = useNotifications((s) => s.items.filter((n) => !n.read).length)
   const forceFail = useSimulation((s) => s.failureRate === 1)
 

@@ -6,3 +6,10 @@ afterEach(() => {
   cleanup()
   localStorage.clear()
 })
+
+// jsdom has no ResizeObserver, which the chart library needs.
+globalThis.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}

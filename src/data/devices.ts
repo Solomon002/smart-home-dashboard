@@ -17,3 +17,7 @@ export const initialDevices: Device[] = [
   { id: 'lock-front', type: 'lock', name: 'Front door lock', room: 'entrance', online: true, powerW: 1, locked: true },
   { id: 'cam-door', type: 'camera', name: 'Doorbell camera', room: 'entrance', online: true, powerW: 4, recording: true },
 ]
+
+export function roomLabel(id: string): string {
+  return rooms.find((r) => r.id === id)?.label ?? id
+}

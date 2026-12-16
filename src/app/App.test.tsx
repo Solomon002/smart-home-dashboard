@@ -13,9 +13,15 @@ function renderAt(path: string) {
 
 describe('App shell', () => {
   it('shows the page for the current route', () => {
-    renderAt('/energy')
-    expect(screen.getByRole('heading', { name: 'Energy' })).toBeInTheDocument()
+    renderAt('/automations')
+    expect(screen.getByRole('heading', { name: 'Automations' })).toBeInTheDocument()
   })
+
+  it('loads the Energy page on demand', async () => {
+    renderAt('/energy')
+    // The first load compiles the chart library, which is slow in the test environment.
+    expect(await screen.findByRole('heading', { name: 'Energy' }, { timeout: 15000 })).toBeInTheDocument()
+  }, 20000)
 
   it('toggles and remembers the theme', () => {
     renderAt('/')
