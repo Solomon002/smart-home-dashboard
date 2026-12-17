@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { Device } from '../../types/device'
 import { deviceLabel, evaluate, findConflicts, momentOf, stateOf, stateWord, toMinutes, DAYS, type Rule } from './engine'
-import { card, field } from './ui'
 
 /** Pretend readings typed by the user, keyed by device id. Anything missing uses the live value. */
 interface Override {
@@ -40,16 +39,16 @@ export function DryRun({ rules, devices }: { rules: Rule[]; devices: Device[] })
   const override = (id: string, patch: Override) => setOverrides((o) => ({ ...o, [id]: { ...o[id], ...patch } }))
 
   return (
-    <section className={`${card} space-y-4 text-sm`} aria-label="Dry run">
+    <section className="panel space-y-5 text-sm" aria-label="Dry run">
       <div>
-        <h2 className="text-lg font-medium">Dry run</h2>
-        <p className="text-slate-500">See what your rules would do. Nothing is sent to any device.</p>
+        <h2>Dry run</h2>
+        <p className="muted mt-1">See what your rules would do. Nothing is sent to any device.</p>
       </div>
 
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1">
           Day
-          <select value={day} onChange={(e) => setDay(Number(e.target.value))} className={field}>
+          <select value={day} onChange={(e) => setDay(Number(e.target.value))} className="">
             {DAYS.map((name, i) => (
               <option key={name} value={i}>
                 {name}
@@ -59,7 +58,7 @@ export function DryRun({ rules, devices }: { rules: Rule[]; devices: Device[] })
         </label>
         <label className="flex flex-col gap-1">
           Time
-          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={field} />
+          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
         </label>
         {[...inputs.values()].map((condition) => {
           const device = simulated.find((d) => d.id === condition.deviceId)
@@ -82,7 +81,7 @@ export function DryRun({ rules, devices }: { rules: Rule[]; devices: Device[] })
                       [condition.type]: e.target.value === '' ? undefined : Number(e.target.value),
                     })
                   }
-                  className={`w-28 ${field}`}
+                  className="w-28"
                 />
               </label>
             )
@@ -102,7 +101,7 @@ export function DryRun({ rules, devices }: { rules: Rule[]; devices: Device[] })
           )
         })}
         {Object.keys(overrides).length > 0 && (
-          <button type="button" className={field} onClick={() => setOverrides({})}>
+          <button type="button" className="btn" onClick={() => setOverrides({})}>
             Use live values
           </button>
         )}
@@ -112,38 +111,38 @@ export function DryRun({ rules, devices }: { rules: Rule[]; devices: Device[] })
         <p>Save a rule to try it here.</p>
       ) : (
         <>
-          <p aria-live="polite" className="font-medium">
+          <p aria-live="polite" className="text-lg font-semibold">
             {firing} of {rules.length} {rules.length === 1 ? 'rule' : 'rules'} would fire.
           </p>
           {conflicts.map((conflict) => (
-            <p key={conflict} role="alert" className="text-amber-700 dark:text-amber-300">
-              Conflict: {conflict}
+            <p key={conflict} role="alert" className="chip chip-loud h-auto min-h-8 whitespace-normal py-1">
+              {conflict}
             </p>
           ))}
           <ul className="space-y-3">
             {results.map((result) => (
-              <li key={result.rule.id} className={card} aria-label={`Result for ${result.rule.name}`}>
-                <h3 className="font-medium">
+              <li key={result.rule.id} className="inset" aria-label={`Result for ${result.rule.name}`}>
+                <h3 className="text-base">
                   {result.rule.name}: {result.fires ? 'would fire' : 'would not fire'}
                 </h3>
                 <ul className="mt-1">
                   {result.rule.window && (
                     <li>
-                      {result.windowOpen ? '✓' : '✗'} Time is inside {result.rule.window.from}–{result.rule.window.to}
+                      {result.windowOpen ? '✓' : '✗'} Time is inside {result.rule.window.from} to {result.rule.window.to}
                     </li>
                   )}
                   {result.conditions.map((c, i) => (
                     <li key={i}>
                       {c.passed ? '✓' : '✗'} {c.text}
-                      {c.note && <span className="text-slate-500"> ({c.note})</span>}
+                      {c.note && <span className="muted"> ({c.note})</span>}
                     </li>
                   ))}
                 </ul>
                 {result.fires && (
-                  <ul className="mt-2 border-t border-slate-200 pt-2 dark:border-slate-700">
+                  <ul className="mt-2 border-t border-rule pt-2">
                     {result.actions.map((a, i) => (
                       <li key={i}>
-                        → {a.text} <span className="text-slate-500">({a.outcome})</span>
+                        → {a.text} <span className="muted">({a.outcome})</span>
                       </li>
                     ))}
                   </ul>

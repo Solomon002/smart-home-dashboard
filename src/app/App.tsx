@@ -18,7 +18,7 @@ export function App() {
         <Route
           path="energy"
           element={
-            <Suspense fallback={<p className="text-slate-500">Loading…</p>}>
+            <Suspense fallback={<p className="muted">Loading…</p>}>
               <EnergyPage />
             </Suspense>
           }

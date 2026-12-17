@@ -21,7 +21,7 @@ export function HistoryChart({ data }: { data: Aggregated }) {
             <YAxis tick={axisTick} width={68} unit=" kWh" />
             <Tooltip
               contentStyle={tooltipStyle}
-              cursor={{ fill: 'rgb(148 163 184 / 0.15)' }}
+              cursor={{ fill: 'var(--color-paper-3)' }}
               labelFormatter={(t) => label(Number(t))}
               formatter={(v) => [`${Number(v).toFixed(2)} kWh`, 'Energy']}
             />
@@ -33,12 +33,12 @@ export function HistoryChart({ data }: { data: Aggregated }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        <span aria-hidden className="mr-1 inline-block size-2.5 rounded-sm" style={{ background: COLORS.surge }} />
+      <p className="muted mt-3 flex items-center gap-2">
+        <span aria-hidden className="inline-block size-3.5 rounded-sm bg-loud" />
         Red bars are unusual surges.
       </p>
       {surges.length > 0 && (
-        <ul aria-label="Unusual surges" className="mt-2 text-sm">
+        <ul aria-label="Unusual surges" className="mt-2 text-sm font-semibold">
           {surges.map((b) => (
             <li key={b.t}>
               {label(b.t)}: {b.kwh.toFixed(2)} kWh

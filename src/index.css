@@ -1,19 +1,560 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/* Every colour, font, radius and shadow is a token here. Components use these names. */
+@theme {
+  --color-paper: oklch(97% 0.012 95);
+  --color-paper-2: oklch(94.5% 0.018 95);
+  --color-paper-3: oklch(91% 0.022 95);
+  --color-ink: oklch(20% 0.014 255);
+  --color-muted: oklch(47% 0.014 255);
+  --color-rule: oklch(87% 0.016 95);
+  --color-accent: oklch(87% 0.175 96);
+  --color-accent-deep: oklch(72% 0.16 92);
+  --color-accent-ink: oklch(20% 0.014 255);
+  --color-link: oklch(50% 0.17 250);
+  --color-loud: oklch(70% 0.2 22);
+  --color-mint: oklch(82% 0.15 152);
+  --color-mint-ink: oklch(24% 0.05 155);
+  --color-focus: oklch(50% 0.17 250);
+  --color-card: oklch(98.8% 0.007 95);
+  --color-edge: oklch(83% 0.04 88);
+  --color-sand: oklch(77% 0.1 76);
+  --color-chart-line: oklch(50% 0.17 250);
+  --color-chart-grid: oklch(87% 0.016 95);
+  --font-sans: "Chillax", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 24px;
+  --radius-stock: 14px;
+  --radius-input: 12px;
+}
+
 :root {
   color-scheme: light;
+  --shadow-card:
+    0 1px 2px oklch(20% 0.014 255 / 0.06),
+    0 12px 28px -14px oklch(20% 0.014 255 / 0.22);
+  --grain-opacity: 0.4;
+  --grain-blend: multiply;
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --hue-track: linear-gradient(
+    to right,
+    hsl(0 85% 65%),
+    hsl(60 85% 65%),
+    hsl(120 70% 62%),
+    hsl(180 70% 62%),
+    hsl(240 80% 70%),
+    hsl(300 75% 68%),
+    hsl(360 85% 65%)
+  );
 }
 
-:root[data-theme='dark'] {
+/* Dark is re-derived, not inverted: raised cards are lighter than the page, shadows give way to a ring. */
+:root[data-theme="dark"] {
   color-scheme: dark;
+  --color-paper: oklch(17% 0.014 255);
+  --color-paper-2: oklch(21% 0.014 255);
+  --color-paper-3: oklch(25% 0.014 255);
+  --color-ink: oklch(94% 0.012 95);
+  --color-muted: oklch(72% 0.014 255);
+  --color-rule: oklch(31% 0.014 255);
+  --color-accent: oklch(84% 0.15 96);
+  --color-accent-deep: oklch(66% 0.13 92);
+  --color-accent-ink: oklch(18% 0.014 255);
+  --color-link: oklch(76% 0.12 250);
+  --color-loud: oklch(70% 0.17 22);
+  --color-mint: oklch(78% 0.12 152);
+  --color-focus: oklch(78% 0.12 250);
+  --color-card: oklch(22% 0.014 255);
+  --color-edge: oklch(13% 0.014 255);
+  --color-sand: oklch(70% 0.09 76);
+  --color-chart-line: oklch(78% 0.12 250);
+  --color-chart-grid: oklch(31% 0.014 255);
+  --shadow-card: inset 0 0 0 1px oklch(31% 0.014 255);
+  --grain-opacity: 0.18;
+  --grain-blend: screen;
 }
 
-:root {
-  --chart-surface: #ffffff;
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    background: var(--color-paper);
+    scrollbar-color: var(--color-muted) var(--color-paper);
+    caret-color: var(--color-link);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  /* A little paper grain over the page. It never takes clicks. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: var(--grain-blend);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  h1 {
+    font-size: 1.73rem;
+  }
+
+  h2 {
+    font-size: 1.44rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  h4 {
+    font-size: 1rem;
+  }
+
+  a {
+    color: var(--color-link);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    height: 24px;
+    accent-color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  /* Text fields look the same everywhere, so components do not restyle them. */
+  input:not([type="checkbox"], [type="range"]),
+  select,
+  textarea {
+    min-height: 40px;
+    padding: 0 12px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-input);
+  }
+
+  input:not([type="checkbox"], [type="range"]):focus-visible,
+  select:focus-visible {
+    outline-offset: 0;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
 }
 
-:root[data-theme='dark'] {
-  --chart-surface: #0f172a;
+@layer components {
+  .page-title {
+    font-size: 1.73rem;
+  }
+
+  .muted {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .fine {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Top bar */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 120ms var(--ease-snap);
+  }
+
+  .nav-link:hover {
+    background: var(--color-paper-3);
+  }
+
+  .nav-link:active {
+    background: var(--color-rule);
+  }
+
+  .nav-link[aria-current="page"] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .nav-icon {
+    flex: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Phone menu: a drawer from the left. From sm up it is just the top bar's own row. */
+  .menu-title {
+    padding: 8px 12px 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 39.99rem) {
+    .nav-link {
+      min-height: 48px;
+      gap: 14px;
+      padding: 0 12px;
+      border-radius: var(--radius-stock);
+      font-size: 1rem;
+    }
+
+    .nav-link[aria-current='page'] {
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+    }
+
+    .menu {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(18rem, 85vw);
+      padding: 16px 12px;
+      overflow-y: auto;
+      background: var(--color-card);
+      border-right: 1px solid var(--color-rule);
+      visibility: hidden;
+      translate: -100% 0;
+      transition:
+        translate 200ms var(--ease-snap),
+        visibility 200ms;
+    }
+
+    .menu.is-open {
+      visibility: visible;
+      translate: 0 0;
+    }
+
+    .menu-option {
+      margin-top: auto;
+      padding: 0 12px;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .menu {
+      display: contents;
+    }
+
+    .nav-icon {
+      display: none;
+    }
+  }
+
+  /* Raised card stock: a solid edge under the control that squashes when pressed. */
+  .btn,
+  .icon-btn {
+    --edge: 3px;
+    display: inline-grid;
+    place-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    background: var(--color-card);
+    border: 0;
+    border-radius: var(--radius-stock);
+    cursor: pointer;
+    box-shadow:
+      inset 0 0 0 1px var(--color-rule),
+      0 var(--edge) 0 0 var(--color-edge);
+    transition:
+      translate 120ms var(--ease-snap),
+      box-shadow 120ms var(--ease-snap);
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 999px;
+  }
+
+  .icon-btn svg {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .btn:hover:not(:disabled),
+  .icon-btn:hover {
+    --edge: 5px;
+    translate: 0 -1px;
+  }
+
+  .btn:active:not(:disabled),
+  .icon-btn:active {
+    --edge: 1px;
+    translate: 0 2px;
+  }
+
+  .btn:disabled {
+    --edge: 0px;
+    color: var(--color-muted);
+    box-shadow: inset 0 0 0 1px var(--color-rule);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep);
+  }
+
+  .btn-primary:disabled {
+    background: var(--color-paper-3);
+    box-shadow: none;
+  }
+
+  /* A choice among a few: pressed fills with ink. */
+  .btn[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Plain text actions such as Edit, Delete, Remove. */
+  .link-btn {
+    min-height: 32px;
+    padding: 0 4px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-link);
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .link-btn:hover {
+    background: var(--color-paper-3);
+  }
+
+  .link-btn:active {
+    background: var(--color-rule);
+  }
+
+  /* Cards */
+  .tile,
+  .panel {
+    background: var(--color-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    color: var(--color-ink);
+    padding: 24px;
+  }
+
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tile.is-lit {
+    box-shadow:
+      var(--shadow-card),
+      inset 0 0 0 2px var(--color-accent-deep);
+  }
+
+  .tile.is-offline h3 {
+    color: var(--color-muted);
+  }
+
+  /* A rule or result inside a panel: one step flatter, no second card edge. */
+  .inset {
+    padding: 16px;
+    border-radius: var(--radius-stock);
+    box-shadow: inset 0 0 0 1px var(--color-rule);
+    background: var(--color-paper);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+  }
+
+  .chip-on {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .chip-met {
+    background: var(--color-mint);
+    color: var(--color-mint-ink);
+  }
+
+  .chip-off {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--color-muted);
+    color: var(--color-muted);
+  }
+
+  .chip-loud {
+    background: var(--color-loud);
+    color: var(--color-accent-ink);
+  }
+
+  .figure {
+    font-size: 3rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .swatch {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--color-rule);
+  }
+
+  .swatch:active {
+    scale: 0.92;
+  }
+
+  .swatch[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 3px var(--color-card),
+      0 0 0 5px var(--color-ink);
+  }
+
+  .hue-range {
+    height: 12px;
+    appearance: none;
+    border-radius: 999px;
+    background: var(--hue-track);
+  }
+
+  .meter {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--color-paper-3);
+    overflow: hidden;
+  }
+
+  .meter > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--color-sand);
+  }
+
+  .toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    background: var(--color-card);
+    border-radius: var(--radius-stock);
+    box-shadow:
+      inset 0 0 0 1px var(--color-rule),
+      0 3px 0 0 var(--color-edge);
+  }
+
+  .toast-error {
+    box-shadow:
+      inset 0 0 0 2px var(--color-loud),
+      0 3px 0 0 var(--color-edge);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .icon-btn:hover,
+  .icon-btn:active {
+    translate: 0 0;
+  }
 }

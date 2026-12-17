@@ -12,19 +12,22 @@ export function NotificationsPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">Notifications</h1>
+      <h1>Notifications</h1>
       {items.length === 0 ? (
-        <p className="mt-2 text-slate-500 dark:text-slate-400">Nothing yet.</p>
+        <p className="muted mt-2">Nothing yet.</p>
       ) : (
         <>
-          <button type="button" onClick={clear} className="mt-2 text-sm underline">
+          <button type="button" onClick={clear} className="btn mt-4">
             Clear all
           </button>
-          <ul className="mt-4 max-w-2xl divide-y divide-slate-200 dark:divide-slate-800">
+          <ul className="panel mt-6 max-w-2xl divide-y divide-rule py-2">
             {items.map((n) => (
-              <li key={n.id} className="flex justify-between gap-4 py-2 text-sm">
-                <span className={n.level === 'error' ? 'text-red-600 dark:text-red-400' : ''}>{n.message}</span>
-                <time className="shrink-0 text-slate-500" dateTime={new Date(n.timestamp).toISOString()}>
+              <li key={n.id} className="flex justify-between gap-4 py-3 text-sm">
+                <span className={n.level === 'error' ? 'font-semibold' : ''}>
+                  {n.level === 'error' && <span className="chip chip-loud mr-2">Error</span>}
+                  {n.message}
+                </span>
+                <time className="muted fine shrink-0" dateTime={new Date(n.timestamp).toISOString()}>
                   {new Date(n.timestamp).toLocaleTimeString()}
                 </time>
               </li>

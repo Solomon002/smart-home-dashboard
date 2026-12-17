@@ -21,8 +21,8 @@ export function LightControls({ light, disabled, onChange }: Props) {
   const [color, setColor] = useDebouncedCommit(light.color, (c) => onChange({ color: c }))
 
   return (
-    <fieldset disabled={disabled} className="space-y-3 disabled:opacity-40">
-      <label className="block text-sm">
+    <fieldset disabled={disabled} className="space-y-4 disabled:opacity-40">
+      <label className="block text-sm font-semibold">
         Brightness: {brightness}%
         <input
           type="range"
@@ -30,12 +30,12 @@ export function LightControls({ light, disabled, onChange }: Props) {
           max={100}
           value={brightness}
           onChange={(e) => setBrightness(Number(e.target.value))}
-          className="mt-1 block w-full"
+          className="mt-1 block"
         />
       </label>
       <div className="text-sm">
-        <p>Color</p>
-        <div className="mt-1 flex gap-2">
+        <p className="font-semibold">Color</p>
+        <div className="mt-2 flex gap-2">
           {presets.map(({ name, hex }) => (
             <button
               key={hex}
@@ -44,7 +44,7 @@ export function LightControls({ light, disabled, onChange }: Props) {
               aria-pressed={color === hex}
               onClick={() => setColor(hex)}
               style={{ backgroundColor: hex }}
-              className="size-7 rounded-full border border-slate-400 aria-pressed:ring-2 aria-pressed:ring-sky-500 aria-pressed:ring-offset-2"
+              className="swatch"
             />
           ))}
         </div>
@@ -55,8 +55,7 @@ export function LightControls({ light, disabled, onChange }: Props) {
           aria-label="Hue"
           value={hexToHue(color)}
           onChange={(e) => setColor(hueToHex(Number(e.target.value)))}
-          className="mt-3 block h-3 w-full appearance-none rounded-full"
-          style={{ background: 'linear-gradient(to right, #f66, #ff6, #6f6, #6ff, #66f, #f6f, #f66)' }}
+          className="hue-range mt-4 block"
         />
       </div>
     </fieldset>

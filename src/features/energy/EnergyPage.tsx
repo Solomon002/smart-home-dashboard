@@ -39,27 +39,27 @@ export function EnergyPage() {
   )
   const total = data ? Object.values(data.byDevice).reduce((a, b) => a + b, 0) : 0
 
-  const button = 'rounded-md border px-3 py-1.5 text-sm aria-pressed:bg-slate-900 aria-pressed:text-white dark:aria-pressed:bg-slate-100 dark:aria-pressed:text-slate-900 border-slate-300 dark:border-slate-700'
-  const field = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 text-sm dark:border-slate-700'
+  const button = 'btn'
+  const field = 'text-sm'
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">Energy</h1>
+      <h1>Energy</h1>
       <div className="mt-6">
         <LiveChart />
       </div>
 
-      <section aria-labelledby="history-heading" className="mt-6 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-        <h2 id="history-heading" className="text-lg font-medium">
+      <section aria-labelledby="history-heading" className="panel mt-6">
+        <h2 id="history-heading">
           History
         </h2>
-        <div className="mt-3 flex flex-wrap items-end gap-2">
+        <div className="mt-4 flex flex-wrap items-end gap-3">
           {PRESETS.map(({ id, label }) => (
             <button key={id} type="button" aria-pressed={preset === id} onClick={() => choose(id)} className={button}>
               {label}
             </button>
           ))}
-          <label className="text-sm">
+          <label className="flex flex-col gap-1 text-sm font-semibold">
             From
             <input
               type="date"
@@ -70,10 +70,10 @@ export function EnergyPage() {
                 setFrom(e.target.value)
                 setPreset('custom')
               }}
-              className={`ml-1 ${field}`}
+              className={field}
             />
           </label>
-          <label className="text-sm">
+          <label className="flex flex-col gap-1 text-sm font-semibold">
             To
             <input
               type="date"
@@ -84,14 +84,14 @@ export function EnergyPage() {
                 setTo(e.target.value)
                 setPreset('custom')
               }}
-              className={`ml-1 ${field}`}
+              className={field}
             />
           </label>
         </div>
 
         {data ? (
           <>
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+            <p className="muted mt-4">
               {total.toFixed(1)} kWh in total, shown per {data.unit}.
             </p>
             <div className="mt-3">
@@ -99,15 +99,15 @@ export function EnergyPage() {
             </div>
           </>
         ) : (
-          <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+          <p role="alert" className="chip chip-loud mt-4 h-auto min-h-8 whitespace-normal py-1">
             Choose a start date that is on or before the end date.
           </p>
         )}
       </section>
 
       {data && (
-        <section aria-labelledby="devices-heading" className="mt-6 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-          <h2 id="devices-heading" className="text-lg font-medium">
+        <section aria-labelledby="devices-heading" className="panel mt-6">
+          <h2 id="devices-heading">
             Usage by device
           </h2>
           <div className="mt-3">

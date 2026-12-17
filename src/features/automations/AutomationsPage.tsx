@@ -4,7 +4,6 @@ import { useRules } from '../../stores/rules'
 import { DryRun } from './DryRun'
 import { describeAction, describeCondition, DAYS, emptyDraft, type Rule } from './engine'
 import { RuleEditor } from './RuleEditor'
-import { card } from './ui'
 
 function summary(rule: Rule, devices: ReturnType<typeof useDeviceViews>): string {
   const find = (id: string) => devices.find((d) => d.id === id)
@@ -34,13 +33,13 @@ export function AutomationsPage() {
   }
 
   return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-semibold">Automations</h1>
-      <p className="text-sm text-slate-500">
+    <section className="space-y-5">
+      <h1>Automations</h1>
+      <p className="muted">
         Rules and device schedules run while this app is open. A rule acts when it becomes true.
       </p>
-      <div className="grid items-start gap-4 xl:grid-cols-2">
-        <div className="space-y-4">
+      <div className="grid items-start gap-5 xl:grid-cols-2">
+        <div className="space-y-5">
           <RuleEditor
             key={formVersion}
             devices={devices}
@@ -53,16 +52,16 @@ export function AutomationsPage() {
             }}
             onCancel={() => reset()}
           />
-          <div className="space-y-2">
-            <h2 className="text-lg font-medium">Saved rules</h2>
-            {rules.length === 0 && <p className="text-sm text-slate-500">No rules yet.</p>}
-            <ul className="space-y-2">
+          <div className="space-y-3">
+            <h2>Saved rules</h2>
+            {rules.length === 0 && <p className="muted">No rules yet.</p>}
+            <ul className="space-y-3">
               {rules.map((rule) => (
-                <li key={rule.id} className={`${card} text-sm`}>
-                  <h3 className="font-medium">{rule.name}</h3>
-                  <p className="text-slate-600 dark:text-slate-400">{summary(rule, devices)}</p>
-                  <div className="mt-2 flex flex-wrap gap-3">
-                    <label className="flex items-center gap-1">
+                <li key={rule.id} className="panel text-sm">
+                  <h3>{rule.name}</h3>
+                  <p className="muted mt-1">{summary(rule, devices)}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <label className="flex min-h-8 items-center gap-2 font-semibold">
                       <input
                         type="checkbox"
                         checked={Boolean(rule.enabled)}
@@ -70,12 +69,12 @@ export function AutomationsPage() {
                       />
                       Run automatically<span className="sr-only"> {rule.name}</span>
                     </label>
-                    <button type="button" className="underline" aria-label={`Edit ${rule.name}`} onClick={() => reset(rule.id)}>
+                    <button type="button" className="link-btn" aria-label={`Edit ${rule.name}`} onClick={() => reset(rule.id)}>
                       Edit
                     </button>
                     <button
                       type="button"
-                      className="underline"
+                      className="link-btn"
                       aria-label={`Delete ${rule.name}`}
                       onClick={() => {
                         remove(rule.id)

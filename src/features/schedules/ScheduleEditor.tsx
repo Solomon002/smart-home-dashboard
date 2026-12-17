@@ -26,26 +26,26 @@ export function ScheduleEditor({ device }: { device: Device }) {
     add({ deviceId: device.id, time, days: [...days].sort(), ...action })
   }
 
-  const field = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-700'
+  const field = ''
 
   return (
     <div className="text-sm">
-      <h4 className="font-medium">Schedule</h4>
-      {schedules.length === 0 && <p className="mt-1 text-slate-500">No schedules yet.</p>}
+      <h4>Schedule</h4>
+      {schedules.length === 0 && <p className="muted mt-1">No schedules yet.</p>}
       <ul>
         {schedules.map((s) => (
-          <li key={s.id} className="mt-1 flex justify-between gap-2">
+          <li key={s.id} className="mt-1 flex items-center justify-between gap-2">
             <span>
               {s.time} {s.label} ({s.days.map((d) => DAYS[d]).join(', ')})
             </span>
-            <button type="button" onClick={() => remove(s.id)} className="underline" aria-label={`Remove ${s.time} ${s.label}`}>
+            <button type="button" onClick={() => remove(s.id)} className="link-btn" aria-label={`Remove ${s.time} ${s.label}`}>
               Remove
             </button>
           </li>
         ))}
       </ul>
 
-      <form onSubmit={submit} className="mt-3 space-y-2">
+      <form onSubmit={submit} className="mt-3 space-y-3">
         <div className="flex flex-wrap gap-2">
           <input type="time" required aria-label="Time" value={time} onChange={(e) => setTime(e.target.value)} className={field} />
           {device.type === 'thermostat' ? (
@@ -61,7 +61,7 @@ export function ScheduleEditor({ device }: { device: Device }) {
               className={`w-20 ${field}`}
             />
           ) : (
-            <select aria-label="Action" value={actionIndex} onChange={(e) => setActionIndex(Number(e.target.value))} className={`${field} dark:bg-slate-900`}>
+            <select aria-label="Action" value={actionIndex} onChange={(e) => setActionIndex(Number(e.target.value))} className={`${field} `}>
               {actions[device.type].map((a, i) => (
                 <option key={a.label} value={i}>
                   {a.label}
@@ -73,7 +73,7 @@ export function ScheduleEditor({ device }: { device: Device }) {
         <fieldset className="flex flex-wrap gap-x-3 gap-y-1">
           <legend className="sr-only">Days</legend>
           {DAYS.map((day, i) => (
-            <label key={day} className="flex items-center gap-1">
+            <label key={day} className="flex min-h-8 items-center gap-1">
               <input
                 type="checkbox"
                 checked={days.includes(i)}
@@ -83,7 +83,7 @@ export function ScheduleEditor({ device }: { device: Device }) {
             </label>
           ))}
         </fieldset>
-        <button type="submit" disabled={days.length === 0} className={`${field} disabled:opacity-40`}>
+        <button type="submit" disabled={days.length === 0} className="btn">
           Add schedule
         </button>
       </form>

@@ -14,7 +14,7 @@ import {
   type Rule,
   type RuleAction,
 } from './engine'
-import { card, field } from './ui'
+import { field } from './ui'
 
 type Draft = Omit<Rule, 'id'>
 
@@ -74,16 +74,16 @@ export function RuleEditor({ devices, initial, editing, onSave, onCancel }: Prop
   const window = draft.window
 
   return (
-    <form onSubmit={submit} noValidate className={`${card} space-y-4 text-sm`} aria-label="Rule builder">
-      <h2 className="text-lg font-medium">{editing ? 'Edit rule' : 'New rule'}</h2>
+    <form onSubmit={submit} noValidate className="panel space-y-5 text-sm" aria-label="Rule builder">
+      <h2>{editing ? 'Edit rule' : 'New rule'}</h2>
 
-      <label className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1 font-semibold">
         Name
         <input value={draft.name} onChange={(e) => set({ name: e.target.value })} className={field} />
       </label>
 
       <fieldset className="space-y-2">
-        <legend className="mb-1 font-medium">
+        <legend className="mb-1 font-semibold">
           If{' '}
           <select
             aria-label="Match"
@@ -158,7 +158,7 @@ export function RuleEditor({ devices, initial, editing, onSave, onCancel }: Prop
               )}
               <button
                 type="button"
-                className="underline"
+                className="link-btn"
                 aria-label={`Remove ${label.toLowerCase()}`}
                 onClick={() => set({ conditions: draft.conditions.filter((_, x) => x !== i) })}
               >
@@ -167,9 +167,7 @@ export function RuleEditor({ devices, initial, editing, onSave, onCancel }: Prop
             </div>
           )
         })}
-        <button
-          type="button"
-          className={field}
+        <button type="button" className="btn"
           onClick={() => set({ conditions: [...draft.conditions, newCondition(devices[0])] })}
         >
           Add condition
@@ -177,7 +175,7 @@ export function RuleEditor({ devices, initial, editing, onSave, onCancel }: Prop
       </fieldset>
 
       <fieldset className="space-y-2">
-        <label className="flex items-center gap-2 font-medium">
+        <label className="flex min-h-10 items-center gap-2 font-semibold">
           <input
             type="checkbox"
             checked={window !== null}
@@ -208,7 +206,7 @@ export function RuleEditor({ devices, initial, editing, onSave, onCancel }: Prop
             </div>
             <div className="flex flex-wrap gap-x-3 gap-y-1">
               {DAYS.map((day, i) => (
-                <label key={day} className="flex items-center gap-1">
+                <label key={day} className="flex min-h-8 items-center gap-1">
                   <input
                     type="checkbox"
                     checked={window.days.includes(i)}
@@ -227,13 +225,13 @@ export function RuleEditor({ devices, initial, editing, onSave, onCancel }: Prop
                 </label>
               ))}
             </div>
-            <p className="text-slate-500">An end time earlier than the start runs past midnight.</p>
+            <p className="muted">An end time earlier than the start runs past midnight.</p>
           </>
         )}
       </fieldset>
 
       <fieldset className="space-y-2">
-        <legend className="mb-1 font-medium">Then</legend>
+        <legend className="mb-1 font-semibold">Then</legend>
         {draft.actions.map((action, i) => {
           const device = find(action.deviceId)
           const label = `Action ${i + 1}`
@@ -283,7 +281,7 @@ export function RuleEditor({ devices, initial, editing, onSave, onCancel }: Prop
               )}
               <button
                 type="button"
-                className="underline"
+                className="link-btn"
                 aria-label={`Remove ${label.toLowerCase()}`}
                 onClick={() => set({ actions: draft.actions.filter((_, x) => x !== i) })}
               >
@@ -292,23 +290,23 @@ export function RuleEditor({ devices, initial, editing, onSave, onCancel }: Prop
             </div>
           )
         })}
-        <button type="button" className={field} onClick={() => set({ actions: [...draft.actions, newAction(devices[0])] })}>
+        <button type="button" className="btn" onClick={() => set({ actions: [...draft.actions, newAction(devices[0])] })}>
           Add action
         </button>
       </fieldset>
 
       {error && (
-        <p role="alert" className="text-red-600 dark:text-red-400">
+        <p role="alert" className="chip chip-loud h-auto min-h-8 whitespace-normal py-1">
           {error}
         </p>
       )}
 
-      <div className="flex gap-2">
-        <button type="submit" className="rounded-md bg-blue-600 px-3 py-1 font-medium text-white">
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" className="btn btn-primary">
           {editing ? 'Update rule' : 'Save rule'}
         </button>
         {editing && (
-          <button type="button" className={field} onClick={onCancel}>
+          <button type="button" className="btn" onClick={onCancel}>
             Cancel
           </button>
         )}

@@ -19,7 +19,7 @@ export function DeviceUsageChart({ devices, byDevice }: { devices: Device[]; byD
             <YAxis type="category" dataKey="name" tick={axisTick} width={190} />
             <Tooltip
               contentStyle={tooltipStyle}
-              cursor={{ fill: 'rgb(148 163 184 / 0.15)' }}
+              cursor={{ fill: 'var(--color-paper-3)' }}
               formatter={(v) => [`${Number(v).toFixed(2)} kWh`, 'Energy']}
             />
             <Bar dataKey="kwh" fill={COLORS.bar} isAnimationActive={false} />

@@ -65,11 +65,11 @@ export function ThermostatDial({ label, value, disabled, onCommit }: Props) {
       }}
       className={`mx-auto w-40 touch-none ${disabled ? 'opacity-40' : 'cursor-pointer'}`}
     >
-      <path d={arc(START_ANGLE, -START_ANGLE)} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-slate-200 dark:stroke-slate-700" />
+      <path d={arc(START_ANGLE, -START_ANGLE)} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-paper-3" />
       {angle > START_ANGLE && (
-        <path d={arc(START_ANGLE, angle)} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-orange-500" />
+        <path d={arc(START_ANGLE, angle)} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-accent-deep" />
       )}
-      <text x="64" y="70" textAnchor="middle" className="fill-current text-xl font-semibold">
+      <text x="64" y="70" textAnchor="middle" className="fill-ink text-xl font-semibold">
         {temp.toFixed(1)}°
       </text>
     </svg>

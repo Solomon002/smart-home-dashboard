@@ -1,2 +1,3 @@
-export const field = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-700 dark:bg-slate-900'
-export const card = 'rounded-lg border border-slate-200 p-4 dark:border-slate-700'
+// Text fields are styled globally in index.css, so `field` only adds layout.
+export const field = ''
+export const card = 'inset'

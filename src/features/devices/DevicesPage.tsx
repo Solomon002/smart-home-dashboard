@@ -8,16 +8,18 @@ export function DevicesPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">Devices</h1>
-      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-        {onlineCount} of {devices.length} online
-      </p>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h1>Devices</h1>
+        <p className="muted">
+          {onlineCount} of {devices.length} online
+        </p>
+      </div>
       {rooms.map((room) => (
-        <section key={room.id} aria-labelledby={`room-${room.id}`} className="mt-8">
-          <h2 id={`room-${room.id}`} className="mb-3 text-lg font-medium">
+        <section key={room.id} aria-labelledby={`room-${room.id}`} className="mt-10">
+          <h2 id={`room-${room.id}`} className="mb-4">
             {room.label}
           </h2>
-          <ul className="grid items-start gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="grid items-start gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))]">
             {devices
               .filter((d) => d.room === room.id)
               .map((d) => (

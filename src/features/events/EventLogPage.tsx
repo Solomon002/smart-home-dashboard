@@ -9,9 +9,9 @@ const LEVELS: LogLevel[] = ['info', 'warn', 'error']
 const KINDS: LogKind[] = ['telemetry', 'connectivity', 'command']
 
 const levelStyle: Record<LogLevel, string> = {
-  info: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  warn: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
-  error: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
+  info: 'chip',
+  warn: 'chip chip-on',
+  error: 'chip chip-loud',
 }
 
 const clockFormat = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -52,32 +52,32 @@ export function EventLogPage() {
     value ? new Date(`${value}T${endOfDay ? '23:59:59.999' : '00:00:00'}`).getTime() : null
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Event log</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400" aria-live="polite">
+        <h1>Event log</h1>
+        <p className="muted" aria-live="polite">
           Showing {rows.length.toLocaleString()} of {source.length.toLocaleString()} events
         </p>
       </div>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 p-3 dark:border-slate-700">
-        <label className="flex min-w-48 flex-1 flex-col text-sm">
+      <div className="panel flex flex-wrap items-end gap-x-4 gap-y-4 p-5">
+        <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-semibold">
           Search
           <input
             type="search"
             value={filters.text}
             onChange={(e) => set({ text: e.target.value })}
             placeholder="Device, room or message"
-            className="rounded border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600"
+            className=""
           />
         </label>
 
-        <label className="flex flex-col text-sm">
+        <label className="flex flex-col gap-1 text-sm font-semibold">
           Room
           <select
             value={filters.room}
             onChange={(e) => set({ room: e.target.value })}
-            className="rounded border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600 dark:bg-slate-900"
+            className=""
           >
             <option value="">All rooms</option>
             {rooms.map((room) => (
@@ -88,25 +88,25 @@ export function EventLogPage() {
           </select>
         </label>
 
-        <label className="flex flex-col text-sm">
+        <label className="flex flex-col gap-1 text-sm font-semibold">
           From
           <input
             type="date"
             onChange={(e) => set({ fromMs: dateMs(e.target.value, false) })}
-            className="rounded border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600"
+            className=""
           />
         </label>
-        <label className="flex flex-col text-sm">
+        <label className="flex flex-col gap-1 text-sm font-semibold">
           To
           <input
             type="date"
             onChange={(e) => set({ toMs: dateMs(e.target.value, true) })}
-            className="rounded border border-slate-300 bg-transparent px-2 py-1 dark:border-slate-600"
+            className=""
           />
         </label>
 
-        <fieldset className="flex flex-col text-sm">
-          <legend className="mb-1">Level</legend>
+        <fieldset className="flex flex-col gap-1 text-sm">
+          <legend className="mb-1 font-semibold">Level</legend>
           <div className="flex gap-1">
             {LEVELS.map((level) => (
               <ChipButton
@@ -120,8 +120,8 @@ export function EventLogPage() {
           </div>
         </fieldset>
 
-        <fieldset className="flex flex-col text-sm">
-          <legend className="mb-1">Type</legend>
+        <fieldset className="flex flex-col gap-1 text-sm">
+          <legend className="mb-1 font-semibold">Type</legend>
           <div className="flex gap-1">
             {KINDS.map((kind) => (
               <ChipButton
@@ -140,7 +140,7 @@ export function EventLogPage() {
             type="button"
             onClick={() => setFrozen(frozen ? null : live)}
             aria-pressed={frozen !== null}
-            className="rounded border border-slate-300 px-3 py-1 text-sm dark:border-slate-600"
+            className="btn"
           >
             {frozen ? 'Resume live' : 'Pause live'}
           </button>
@@ -148,7 +148,7 @@ export function EventLogPage() {
             <button
               type="button"
               onClick={() => setFilters(noFilters)}
-              className="rounded border border-slate-300 px-3 py-1 text-sm dark:border-slate-600"
+              className="btn"
             >
               Clear filters
             </button>
@@ -160,11 +160,11 @@ export function EventLogPage() {
         role="table"
         aria-label="Event log"
         aria-rowcount={rows.length}
-        className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700"
+        className="panel overflow-hidden p-0"
       >
         <div
           role="row"
-          className="grid grid-cols-[4.75rem_3.25rem_1fr] gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium uppercase text-slate-500 md:grid-cols-[9.5rem_4.5rem_12rem_7rem_1fr] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
+          className="grid grid-cols-[4.75rem_3.25rem_1fr] gap-3 border-b border-rule bg-paper-2 px-4 py-3 text-sm font-semibold text-muted md:grid-cols-[9.5rem_4.5rem_12rem_7rem_1fr]"
         >
           <span role="columnheader">Time</span>
           <span role="columnheader">Level</span>
@@ -180,7 +180,7 @@ export function EventLogPage() {
         {/* A fixed height is what makes virtualization work: only rows inside it are drawn. */}
         <div ref={scrollRef} className="relative h-[60vh] min-h-80 overflow-auto">
           {rows.length === 0 ? (
-            <p className="p-4 text-sm text-slate-500">No events match these filters.</p>
+            <p className="muted p-4">No events match these filters.</p>
           ) : (
             <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
               {virtualizer.getVirtualItems().map((item) => {
@@ -190,15 +190,15 @@ export function EventLogPage() {
                     key={item.key}
                     role="row"
                     aria-rowindex={item.index + 2}
-                    className="absolute left-0 grid w-full grid-cols-[4.75rem_3.25rem_1fr] items-center gap-3 border-b border-slate-100 px-3 text-sm md:grid-cols-[9.5rem_4.5rem_12rem_7rem_1fr] dark:border-slate-800"
+                    className="absolute left-0 grid w-full grid-cols-[4.75rem_3.25rem_1fr] items-center gap-3 border-b border-rule px-4 text-sm md:grid-cols-[9.5rem_4.5rem_12rem_7rem_1fr]"
                     style={{ height: ROW_HEIGHT, transform: `translateY(${item.start}px)` }}
                   >
-                    <span role="cell" className="tabular-nums text-slate-600 dark:text-slate-400">
+                    <span role="cell" className="tabular-nums text-muted">
                       <span className="md:hidden">{clockFormat.format(e.t)}</span>
                       <span className="hidden md:inline">{timeFormat.format(e.t)}</span>
                     </span>
                     <span role="cell">
-                      <span className={`rounded px-1.5 py-0.5 text-xs ${levelStyle[e.level]}`}>{e.level}</span>
+                      <span className={`min-h-6 px-2 text-sm ${levelStyle[e.level]}`}>{e.level}</span>
                     </span>
                     <span role="cell" className="hidden truncate md:block">
                       {e.deviceName}
@@ -208,7 +208,7 @@ export function EventLogPage() {
                     </span>
                     <span role="cell" className="truncate" title={`${e.deviceName}: ${e.message}`}>
                       {/* Two short lines on phones, where the device column is hidden. */}
-                      <span className="block truncate text-xs leading-4 text-slate-500 md:hidden">{e.deviceName}</span>
+                      <span className="block truncate text-xs leading-4 text-muted md:hidden">{e.deviceName}</span>
                       <span className="block truncate text-xs leading-4 md:text-sm">{e.message}</span>
                     </span>
                   </div>
@@ -236,11 +236,7 @@ function ChipButton({
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`rounded-full border px-3 py-1 text-xs capitalize ${
-        pressed
-          ? 'border-blue-600 bg-blue-600 text-white'
-          : 'border-slate-300 dark:border-slate-600'
-      }`}
+      className="btn min-h-9 rounded-full capitalize"
     >
       {children}
     </button>

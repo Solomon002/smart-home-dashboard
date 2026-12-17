@@ -39,44 +39,39 @@ export function DeviceCard({ device }: { device: Device }) {
   const [open, setOpen] = useState(false)
   const send = (patch: DevicePatch) => void sendCommand(id, patch)
   const action = quickAction(device)
-  const button = 'rounded-md border border-slate-300 px-3 py-1.5 text-sm disabled:opacity-40 dark:border-slate-700'
+  const lit = online && ((device.type === 'light' && device.on) || (device.type === 'camera' && device.recording))
 
   return (
-    <li
-      aria-label={name}
-      className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-    >
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="font-medium">{name}</h3>
-        <span
-          className={`flex shrink-0 items-center gap-1.5 text-xs ${
-            online ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'
-          }`}
-        >
-          <span aria-hidden className={`size-2 rounded-full ${online ? 'bg-emerald-500' : 'bg-slate-400'}`} />
-          {online ? 'Online' : 'Offline'}
-        </span>
+    <li aria-label={name} className={`tile ${lit ? 'is-lit' : ''} ${online ? '' : 'is-offline'}`}>
+      <div className="flex items-start justify-between gap-3">
+        <h3>{name}</h3>
+        <span className={`chip ${online ? 'chip-met' : 'chip-off'}`}>{online ? 'Online' : 'Offline'}</span>
       </div>
       {/* An offline device's last values may be stale, so don't show them as current. */}
-      <p className="mt-3 text-sm">{online ? summary(device) : 'No data'}</p>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+      <p className="text-lg font-semibold tracking-tight">{online ? summary(device) : 'No data'}</p>
+      <p className="muted fine">
         {online ? `${powerW} W` : '— W'}
-        {saving && ' · Saving…'}
+        {saving && <span className="ml-2 font-semibold text-ink">Saving…</span>}
       </p>
 
-      <div className="mt-3 flex gap-2">
+      <div className="mt-auto flex flex-wrap gap-2 pt-2">
         {action && (
-          <button type="button" disabled={!online} onClick={() => send(action.patch)} className={button}>
+          <button
+            type="button"
+            disabled={!online}
+            onClick={() => send(action.patch)}
+            className={`btn ${device.type === 'light' ? 'btn-primary' : ''}`}
+          >
             {action.label}
           </button>
         )}
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={button}>
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="btn">
           {open ? 'Close' : 'More'}
         </button>
       </div>
 
       {open && (
-        <div className="mt-4 space-y-4 border-t border-slate-200 pt-4 dark:border-slate-800">
+        <div className="mt-2 space-y-5 border-t border-rule pt-5">
           {device.type === 'light' && <LightControls light={device} disabled={!online} onChange={send} />}
           {device.type === 'thermostat' && (
             <ThermostatDial
