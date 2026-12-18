@@ -5,6 +5,7 @@ import { DevicesPage } from '../features/devices/DevicesPage'
 import { EventLogPage } from '../features/events/EventLogPage'
 import { NotificationsPage } from '../features/notifications/NotificationsPage'
 import { Placeholder } from '../pages/Placeholder'
+import { Spinner } from './Spinner'
 import { AppLayout } from './AppLayout'
 
 // The chart library is large, so only load it when the Energy page is opened.
@@ -18,7 +19,7 @@ export function App() {
         <Route
           path="energy"
           element={
-            <Suspense fallback={<p className="muted">Loading…</p>}>
+            <Suspense fallback={<Spinner />}>
               <EnergyPage />
             </Suspense>
           }

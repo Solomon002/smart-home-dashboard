@@ -543,7 +543,26 @@
   }
 }
 
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 5px solid var(--color-paper-3);
+  border-top-color: var(--color-accent-deep);
+  animation: roll 800ms linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+
   *,
   *::before,
   *::after {

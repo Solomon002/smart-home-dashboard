@@ -3,7 +3,8 @@
 ## Before recording
 
 - Run `npm run dev` and open http://localhost:5173.
-- Use dark mode, a full-size window, and close other tabs.
+- Start in dark mode (the sun or moon icon button in the top bar switches it), use a full-size window, and close other tabs.
+- The fonts load from the internet, so record with a connection.
 - Delete old rules on the Automations page.
 - Commands fail about 1 time in 10 on purpose. If one fails by surprise, say so: it shows the rollback.
 
@@ -15,7 +16,7 @@
 
 ## 2. Optimistic updates (0:45 – 1:05)
 
-**Do:** Tick **Force command failures**. Press **Turn off** on a light and wait for it to flip back. Untick the box.
+**Do:** Tick **Force command failures** in the top bar. Press **Turn off** on a light and wait for it to flip back. Untick the box.
 
 **Say:** "The screen updates immediately, before the device confirms. If the command fails, the change is undone and I get a notification."
 
@@ -37,6 +38,6 @@
 
 ## 5. Event log and wrap-up (2:30 – 3:00)
 
-**Do:** Open **Event log**. Scroll quickly, filter by **Error**, search "thermostat", press **Pause live**. Switch to light mode, then narrow the window.
+**Do:** Open **Event log**. Scroll quickly, filter by **Error**, search "thermostat", press **Pause live**. Click the sun icon to switch to light mode. Then narrow the window to phone width, tap the menu button at the top left and open **Energy** from the slide-out menu.
 
-**Say:** "The log holds over 12,000 events and stays smooth because only the visible rows are drawn. The app works in light and dark mode and on small screens. Thanks for watching."
+**Say:** "The log holds over 12,000 events and stays smooth because only the visible rows are drawn. The app works in light and dark mode, and on phones the navigation becomes a slide-out menu. Thanks for watching."
